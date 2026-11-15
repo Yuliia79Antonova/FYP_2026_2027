@@ -173,19 +173,218 @@
                value="0" step="5">
     </div>
 
-    <div class="status-card">
-        <div class="status-label">Plant condition</div>
-        <div id="status">Healthy</div>
-        <div id="health-track">
-            <div id="health-bar"></div>
-        </div>
+    <div class="control">
+    <div class="control-header">
+        <label for="fertilizer">Fertilizer</label>
+        <output id="fertilizer-value">0%</output>
     </div>
+    <div id="fertilizer-track" style="
+        height: 7px;
+        background: #101912;
+        border-radius: 4px;
+        overflow: hidden;
+    ">
+        <div id="fertilizer-bar" style="
+            width: 0%;
+            height: 100%;
+            background: #c6a45c;
+            transition: width 0.3s;
+        "></div>
+    </div>
+</div>
+
+<button id="fertilizerButton" style="
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #a8874d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+">Add fertilizer</button>
+<div class="status-card">
+    <div class="status-label">Plant condition</div>
+    <div id="status">Healthy</div>
+    <div id="health-track">
+        <div id="health-bar"></div>
+    </div>
+</div>
+
+
+
+<div id="seeds-info" style="
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background: #3d3528;
+    border-radius: 9px;
+">
+    <div style="font-size: 11px; color: #d6c29c;">
+        SEEDS FORMED
+    </div>
+
+    <div id="seeds-count" style="
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: bold;
+">0 / 5 seeds matured</div>
+
+<div id="seed-indicators" style="
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+">
+</div>
+
+    
+
+   
+
+    
 
     <div id="instructions">
         Click on a leaf to grow a new one.
         Adjust water and light to influence growth and plant condition.
     </div>
 </div>
+
+<!-- POLLINATION INFO -->
+<div id="pollinationInfo" style="
+    display: none;
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    width: 245px;
+    padding: 18px;
+    background: rgba(22, 34, 26, 0.94);
+    border: 1px solid #405b45;
+    border-radius: 14px;
+    color: #edf4ed;
+    font-family: Arial, sans-serif;
+    z-index: 10;
+    ">
+    <div style="
+        color: #a9dba9;
+        font-size: 11px;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    ">POLLINATION</div>
+
+    <div id="pollinationTitle" style="
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    ">Flower needs pollination</div>
+
+    <div id="pollinationMessage" style="
+        color: #b4c7b5;
+        font-size: 13px;
+        line-height: 1.5;
+    ">Click on the bee to begin pollination.</div>
+    <button id="beeButton" style="
+    display: block;
+    margin: 14px auto 0;
+    padding: 8px 18px;
+    border: 1px solid #718b63;
+    border-radius: 10px;
+    background: #293a2d;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+">🐝</button>
+    </div>
+
+<!-- PEST PROTECTION INFO -->
+<div id="pestInfo" style="
+    display: none;
+    position: fixed;
+    top: 270px;
+    right: 18px;
+    width: 245px;
+    padding: 18px;
+    background: rgba(43, 29, 24, 0.96);
+    border: 1px solid #986b4c;
+    border-radius: 14px;
+    color: #edf4ed;
+    font-family: Arial, sans-serif;
+    z-index: 10;
+">
+    <div style="
+        color: #e0a36e;
+        font-size: 11px;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    ">PEST ATTACK</div>
+
+    <div id="pestTitle" style="
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    ">Plant under attack!</div>
+
+    <div id="pestMessage" style="
+        color: #d2bdb0;
+        font-size: 13px;
+        line-height: 1.5;
+    ">A pest is eating the leaves. Protect your plant!</div>
+
+    <button id="sprayButton" style="
+        display: block;
+        width: 100%;
+        margin-top: 14px;
+        padding: 11px;
+        border: 1px solid #b58b55;
+        border-radius: 8px;
+        background: #8b6742;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+    ">🧴 Spray protection</button>
+</div>
+
+
+<!-- DANGER WARNING -->
+<div id="dangerWarning" style="
+    display: none;
+    position: fixed;
+    top: 42%;
+    left: 30px;
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff7777 0%, #d60000 55%, #690000 100%);
+    border: 5px solid #ffaaaa;
+    box-shadow: 0 0 25px #ff0000, 0 0 55px rgba(255, 0, 0, 0.7);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 115px;
+    z-index: 20;
+    animation: dangerPulse 0.7s infinite alternate;
+">
+    DANGER!
+</div>
+
+<style>
+@keyframes dangerPulse {
+    from {
+        opacity: 0.35;
+        transform: scale(0.9);
+        box-shadow: 0 0 15px #ff0000;
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+        box-shadow: 0 0 45px #ff0000, 0 0 80px #ff3333;
+    }
+}
+</style>
+
 
 <script type="importmap">
 {
@@ -227,6 +426,214 @@ const soil = new THREE.Mesh(soilGeometry, soilMaterial);
 soil.scale.set(2.5, 0.35, 1.2);
 soil.position.set(0, -1.8, 0);
 scene.add(soil);
+
+
+// =========================
+// SCHEMATIC BEE
+// =========================
+
+const bee = new THREE.Group();
+scene.add(bee);
+
+// Yellow body
+const beeYellow = new THREE.MeshBasicMaterial({
+    color: 0xf2c14e
+});
+
+const beeBody = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 16, 12),
+    beeYellow
+);
+
+beeBody.scale.set(1.5, 0.8, 0.8);
+bee.add(beeBody);
+
+// Black stripes
+const beeBlack = new THREE.MeshBasicMaterial({
+    color: 0x25231e
+});
+
+for (let i = 0; i < 2; i++) {
+    const stripe = new THREE.Mesh(
+        new THREE.BoxGeometry(0.035, 0.15, 0.13),
+        beeBlack
+    );
+
+    stripe.position.x = -0.025 + i * 0.09;
+    bee.add(stripe);
+}
+
+// Head
+const beeHead = new THREE.Mesh(
+    new THREE.SphereGeometry(0.065, 12, 10),
+    beeBlack
+);
+
+beeHead.position.x = 0.19;
+bee.add(beeHead);
+
+// Wings
+const wingMaterial = new THREE.MeshBasicMaterial({
+    color: 0xd8e8e8,
+    transparent: true,
+    opacity: 0.75,
+    side: THREE.DoubleSide
+});
+
+const beeWings = [];
+
+for (let i = 0; i < 2; i++) {
+    const wing = new THREE.Mesh(
+        new THREE.SphereGeometry(0.09, 12, 8),
+        wingMaterial
+    );
+
+    wing.scale.set(0.65, 1.3, 0.15);
+    wing.position.set(-0.025, 0.09, i === 0 ? 0.045 : -0.045);
+
+    bee.add(wing);
+    beeWings.push(wing);
+}
+
+// Initial position
+bee.position.set(2.2, 1.0, 0.3);
+bee.visible = false;
+
+
+ // =========================
+ // PEST — CATERPILLAR
+ // =========================
+
+const pest = new THREE.Group();
+scene.add(pest);
+
+const pestMaterial = new THREE.MeshBasicMaterial({
+    color: 0x526b35
+});
+
+const pestHeadMaterial = new THREE.MeshBasicMaterial({
+    color: 0x28351e
+});
+
+// Body segments
+for (let i = 0; i < 5; i++) {
+    const segment = new THREE.Mesh(
+        new THREE.SphereGeometry(0.075, 12, 10),
+        pestMaterial
+    );
+
+    segment.position.set(-i * 0.09, 0, 0);
+    pest.add(segment);
+}
+
+// Head
+const pestHead = new THREE.Mesh(
+    new THREE.SphereGeometry(0.065, 12, 10),
+    pestHeadMaterial
+);
+pestHead.position.set(0.43, 0.015, 0);
+pest.add(pestHead);
+
+// Antennae
+const antennaMaterial = new THREE.MeshBasicMaterial({
+    color: 0x28351e
+});
+
+for (let i = 0; i < 2; i++) {
+    const antenna = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.008, 0.012, 0.09, 6),
+        antennaMaterial
+    );
+
+    antenna.position.set(
+        0.46 + i * 0.035,
+        0.07,
+        0
+    );
+
+    antenna.rotation.z = -0.45 + i * 0.7;
+    pest.add(antenna);
+}
+
+// Start outside the visible scene
+pest.position.set(-3.5, -1.45, 0.2);
+pest.visible = false;
+
+// Pest state
+let pestActive = false;
+let pestAttacking = false;
+let pestDefeated = false;
+let pestProgress = 0;
+let sprayActive = false;
+let sprayProgress = 0;
+let pestAttackTimer = 0;
+
+document.getElementById('dangerWarning').style.display = 'none';
+
+// Spray protection button
+document.getElementById('sprayButton').addEventListener('click', () => {
+    if (!pestAttacking || pestDefeated) return;
+
+    sprayActive = true;
+    sprayProgress = 0;
+
+    pestAttacking = false;
+    pestDefeated = true;
+
+        document.getElementById('dangerWarning').style.display = 'none';
+
+    document.getElementById('pestTitle').textContent =
+        'Plant protected!';
+
+    document.getElementById('pestMessage').textContent =
+        'The pest has been removed. Your plant can continue growing.';
+
+    document.getElementById('sprayButton').disabled = true;
+    document.getElementById('sprayButton').textContent =
+        'Protection applied';
+});
+
+// =========================
+// SPRAY PARTICLES
+// =========================
+
+const sprayParticles = [];
+
+const sprayMaterial = new THREE.MeshBasicMaterial({
+    color: 0xddeeea,
+    transparent: true,
+    opacity: 0.8,
+    depthWrite: false
+});
+
+const sprayGeometry = new THREE.SphereGeometry(
+    0.025, 8, 6
+);
+
+for (let i = 0; i < 30; i++) {
+    const particle = new THREE.Mesh(
+        sprayGeometry,
+        sprayMaterial.clone()
+    );
+
+    particle.visible = false;
+    particle.userData.velocity = new THREE.Vector3();
+    particle.userData.life = 0;
+
+    scene.add(particle);
+    sprayParticles.push(particle);
+}
+
+
+// =========================
+// POLLINATION STATE
+// =========================
+
+let pollinationComplete = false;
+let beeAvailable = false;
+let beeFlying = false;
+let beeFlightProgress = 0;
+let seedDevelopmentTime = 0;
 
 // =========================
 // SEED
@@ -416,11 +823,16 @@ const wateringCan = new THREE.Group();
 scene.add(wateringCan);
 
 const canMaterial = new THREE.MeshBasicMaterial({
-    color: 0x65a99b
+    color: 0x65a99b,
+    transparent: true,
+    opacity: 0
 });
 
 const darkOpeningMaterial = new THREE.MeshBasicMaterial({
-    color: 0x315e57
+    color: 0x315e57,
+    transparent: true,
+    opacity: 0
+
 });
 
 // Main body
@@ -524,11 +936,77 @@ nozzleHole.position.addScaledVector(nozzleDirection, 0.001);
 wateringCan.add(nozzleHole);
 
 // Position of watering can
-wateringCan.position.set(1.35, 0.35, 0.45);
+wateringCan.position.set(2.15, 0.35, 0.45);
 wateringCan.rotation.set(0, 0, 0);
 wateringCan.scale.setScalar(0.8);
 wateringCan.visible = false;
 
+// =========================
+// FERTILIZER JAR
+// =========================
+
+const fertilizerJar = new THREE.Group();
+scene.add(fertilizerJar);
+
+// Jar body
+const jarMaterial = new THREE.MeshBasicMaterial({
+    color: 0xb89b63
+});
+
+const jarBody = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.12, 0.14, 0.28, 24),
+    jarMaterial
+);
+
+fertilizerJar.add(jarBody);
+
+// Jar lid
+const jarLid = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.075, 0.075, 0.055, 24),
+    new THREE.MeshBasicMaterial({
+        color: 0x554638
+    })
+);
+
+jarLid.position.y = 0.165;
+fertilizerJar.add(jarLid);
+
+// Position
+fertilizerJar.position.set(-1.55, 0.10, 0.35);
+fertilizerJar.visible = false;
+
+// =========================
+// FERTILIZER GRANULES
+// =========================
+
+const fertilizerGranules = [];
+
+let fertilizerPourTimer = 0;
+let fertilizerSpawnTimer = 0;
+
+const granuleGeometry = new THREE.SphereGeometry(
+    0.018, 8, 6
+);
+
+for (let i = 0; i < 30; i++) {
+    const granuleMaterial = new THREE.MeshBasicMaterial({
+        color: 0xd6b45e,
+        transparent: true,
+        opacity: 1
+    });
+
+    const granule = new THREE.Mesh(
+        granuleGeometry,
+        granuleMaterial
+    );
+
+    granule.visible = false;
+    granule.userData.velocity = new THREE.Vector3();
+    granule.userData.life = 0;
+
+    scene.add(granule);
+    fertilizerGranules.push(granule);
+}
 
 // =========================
 // WATER DROPS AND SPLASHES
@@ -595,6 +1073,9 @@ const wateringTarget = new THREE.Vector3(0, -1.42, 0.05);
 
 let waterPourTimer = 0;
 let waterSpawnTimer = 0;
+
+let wateringCanDisplayTimer = 0;
+let wateringCanOpacity = 0;
 
 
 // Find the upper surface of the elliptical soil.
@@ -703,18 +1184,45 @@ function updateWaterAnimation(delta) {
         waterSpawnTimer = 0;
     }
 
-    const targetTilt = waterPourTimer > 0 ? 0.22 : 0;
+    // Watering can visibility timer
+wateringCanDisplayTimer = Math.max(
+    0,
+    wateringCanDisplayTimer - delta
+);
 
-    wateringCan.rotation.z = THREE.MathUtils.damp(
-        wateringCan.rotation.z,
-        targetTilt,
-        5,
-        delta
-    );
+const canActive = wateringCanDisplayTimer > 0;
 
-    wateringCan.visible =
-        waterPourTimer > 0 ||
-        Math.abs(wateringCan.rotation.z) > 0.01;
+// Smooth fade in and fade out
+wateringCanOpacity = THREE.MathUtils.damp(
+    wateringCanOpacity,
+    canActive ? 1 : 0,
+    2.5,
+    delta
+);
+
+canMaterial.opacity = wateringCanOpacity;
+darkOpeningMaterial.opacity = wateringCanOpacity;
+
+// Smooth movement
+wateringCan.position.x = THREE.MathUtils.damp(
+    wateringCan.position.x,
+    canActive ? 1.35 : 2.15,
+    2.5,
+    delta
+);
+
+// Tilt while pouring
+const targetTilt = waterPourTimer > 0 ? 0.22 : 0;
+
+wateringCan.rotation.z = THREE.MathUtils.damp(
+    wateringCan.rotation.z,
+    targetTilt,
+    5,
+    delta
+);
+
+wateringCan.visible =
+    canActive || wateringCanOpacity > 0.01;
 
 
     // Update falling water drops.
@@ -800,6 +1308,9 @@ function updateWaterAnimation(delta) {
 let water = 0;
 let light = 0;
 let health = 80;
+
+let fertilizer = 0;
+let fertilizerStress = 0;
 
 const growingLeaves = [];
 const allLeaves = [];
@@ -1126,6 +1637,49 @@ for (let i = 0; i < 5; i++) {
     seeds.push(flowerSeed);
 }
 
+// =========================
+// INDIVIDUAL SEED MATURITY
+// =========================
+
+const seedMaturities = [0, 0, 0, 0, 0];
+const seedIndicatorRows = [];
+
+const seedIndicatorsContainer =
+    document.getElementById('seed-indicators');
+
+for (let i = 0; i < 5; i++) {
+    const row = document.createElement('div');
+
+    row.style.display = 'flex';
+    row.style.flexDirection = 'column';
+    row.style.gap = '4px';
+
+    const label = document.createElement('div');
+    label.textContent = `Seed ${i + 1}: 0%`;
+    label.style.fontSize = '12px';
+    label.style.color = '#d6c29c';
+
+    const track = document.createElement('div');
+    track.style.height = '6px';
+    track.style.background = '#201d18';
+    track.style.borderRadius = '5px';
+    track.style.overflow = 'hidden';
+
+    const bar = document.createElement('div');
+    bar.style.width = '0%';
+    bar.style.height = '100%';
+    bar.style.background = '#d6b36b';
+    bar.style.transition = 'width 0.2s';
+
+    track.appendChild(bar);
+    row.appendChild(label);
+    row.appendChild(track);
+
+    seedIndicatorsContainer.appendChild(row);
+
+    seedIndicatorRows.push({ label, bar });
+}
+
 // Get a point on the stem curve.
 function getStemPoint(t) {
     return sproutCurve.getPointAt(t);
@@ -1235,7 +1789,8 @@ waterInput.addEventListener('input', () => {
 
     // Start the watering animation when water increases.
     if (water > previousWater) {
-    waterPourTimer = 3.5;
+    waterPourTimer = 5.5;
+    wateringCanDisplayTimer = 7;
     wateringCan.visible = true;
     }
 
@@ -1253,26 +1808,62 @@ lightInput.addEventListener('input', () => {
         light + '%';
 });
 
+    const fertilizerButton =
+    document.getElementById('fertilizerButton');
+
+    fertilizerButton.addEventListener('click', () => {
+    fertilizer = Math.min(100, fertilizer + 35);
+    fertilizerJar.visible = true;
+    fertilizerPourTimer = 5.0;
+    fertilizerSpawnTimer = 0;
+    fertilizerJar.rotation.z = 0;
+
+    document.getElementById('fertilizer-value').textContent =
+        Math.round(fertilizer) + '%';
+
+    document.getElementById('fertilizer-bar').style.width =
+        fertilizer + '%';
+    });
 // =========================
 // PLANT CONDITION
 // =========================
 
 function updateCondition(delta) {
-    const severeStress = water < 25 || light < 25;
-    const extremeLevel = water > 95 || light > 95;
+    const severeStress =
+    water < 25 || light < 25 || fertilizer < 20;
+
+    const extremeLevel =
+    water > 95 || light > 95;
+
+    const fertilizerStressTarget = THREE.MathUtils.clamp(
+    (40 - fertilizer) / 40,
+    0,
+    1
+    );
+
+    fertilizerStress = THREE.MathUtils.damp(
+    fertilizerStress,
+    fertilizerStressTarget,
+    1.5,
+    delta
+    );
 
     if (severeStress) {
-        plantStress = Math.min(1, plantStress + delta * 0.12);
-    } else {
-        plantStress = Math.max(0, plantStress - delta * 0.04);
-    }
+    plantStress = Math.min(1, plantStress + delta * 0.12);
+    health -= 3 * delta;
+} else {
+    plantStress = Math.max(0, plantStress - delta * 0.04);
 
-    if (severeStress) {
-        health -= 3 * delta;
-    } else if (extremeLevel) {
+    if (extremeLevel) {
         health -= 0.8 * delta;
     } else {
         health += 0.8 * delta;
+    }
+}
+
+    // Pest damages the plant
+    if (pestAttacking) {
+        health -= 4 * delta;
     }
 
     health = THREE.MathUtils.clamp(health, 0, 100);
@@ -1331,8 +1922,9 @@ function updateCondition(delta) {
         const currentDroop = leafDroopAmounts.get(leaf) ?? 0;
 
         const targetDroop = Math.max(
-            plantStress * 0.65,
-            currentSunburn * 0.65
+        plantStress * 0.65,
+        currentSunburn * 0.65,
+        fertilizerStress * 0.65
         );
 
         const nextDroop = THREE.MathUtils.damp(
@@ -1365,6 +1957,7 @@ function updateCondition(delta) {
     }
 }
 
+
 // =========================
 // INTERACTION
 // =========================
@@ -1374,10 +1967,27 @@ const mouse = new THREE.Vector2();
 
 let selectedLeaf = null;
 
+// Bee button starts pollination
+document.getElementById('beeButton').addEventListener('click', (event) => {
+    if (!beeAvailable || beeFlying || pollinationComplete) return;
+
+    bee.position.set(1.8, 1.0, 0.3);
+    bee.userData.startPosition = bee.position.clone();
+
+    bee.visible = true;
+    beeFlying = true;
+    beeAvailable = false;
+    beeFlightProgress = 0;
+
+    event.currentTarget.disabled = true;
+});
+
+// Click on leaves to grow new leaves
 window.addEventListener('click', (event) => {
-    if (event.target.closest('#controls')) {
-        return;
-    }
+    if (
+        event.target.closest('#controls') ||
+        event.target.closest('#pollinationInfo')
+    ) return;
 
     mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
     mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
@@ -1385,78 +1995,342 @@ window.addEventListener('click', (event) => {
     raycaster.setFromCamera(mouse, camera);
 
     const intersects = raycaster.intersectObjects(
-    allSproutLeaves.filter(leaf => leaf.visible),
-    false
-);
+        allSproutLeaves.filter(leaf => leaf.visible),
+        false
+    );
 
-    if (intersects.length === 0) {
-        return;
-    }
-    console.log('Leaf clicked!', intersects[0].object);
+    if (intersects.length === 0) return;
 
     selectedLeaf = intersects[0].object;
 
     let stemPoint = null;
-let minDistance = Infinity;
+    let minDistance = Infinity;
 
-blenderStemModel.updateMatrixWorld(true);
-sproutGroup.updateMatrixWorld(true);
+    if (!blenderStemModel) return;
 
-blenderStemModel.traverse((child) => {
-    if (!child.isMesh) return;
+    blenderStemModel.updateMatrixWorld(true);
+    sproutGroup.updateMatrixWorld(true);
 
-    const positions = child.geometry.attributes.position;
-    const vertex = new THREE.Vector3();
+    blenderStemModel.traverse((child) => {
+        if (!child.isMesh) return;
 
-    for (let i = 0; i < positions.count; i++) {
-        vertex.fromBufferAttribute(positions, i);
-        child.localToWorld(vertex);
-        sproutGroup.worldToLocal(vertex);
+        const positions = child.geometry.attributes.position;
+        const vertex = new THREE.Vector3();
 
-        const distance = vertex.distanceToSquared(
-            selectedLeaf.position
-        );
+        for (let i = 0; i < positions.count; i++) {
+            vertex.fromBufferAttribute(positions, i);
+            child.localToWorld(vertex);
+            sproutGroup.worldToLocal(vertex);
 
-        if (distance < minDistance) {
-            minDistance = distance;
-            stemPoint = vertex.clone();
+            const distance = vertex.distanceToSquared(
+                selectedLeaf.position
+            );
+
+            if (distance < minDistance) {
+                minDistance = distance;
+                stemPoint = vertex.clone();
+            }
         }
-    }
-});
+    });
 
-if (!stemPoint) return;
-
-const newX = stemPoint.x;
-const newY = stemPoint.y;
-const newZ = stemPoint.z;
-
-const newRotation = selectedLeaf.rotation.z +
-    (Math.random() - 0.5) * 0.4;
+    if (!stemPoint) return;
 
     const newLeaf = createSproutLeaf(
-    newX,
-    newY,
-    newRotation,
-    false
-);
+        stemPoint.x,
+        stemPoint.y,
+        selectedLeaf.rotation.z + (Math.random() - 0.5) * 0.4,
+        false
+    );
 
-newLeaf.position.z = newZ + 0.01;
-newLeaf.scale.set(0.001, 0.001, 0.2);
-newLeaf.visible = true;
+    newLeaf.position.z = stemPoint.z + 0.01;
+    newLeaf.scale.set(0.001, 0.001, 0.2);
+    newLeaf.visible = true;
+    newLeaf.userData.targetScale = 0.7;
 
-newLeaf.userData.targetScale = 0.7;
-growingSproutLeaves.push(newLeaf);
+    growingSproutLeaves.push(newLeaf);
 });
+
+
+   
 
 // =========================
 // ANIMATION
 // =========================
+
+// =========================
+// SPAWN FERTILIZER GRANULES
+// =========================
+
+function spawnFertilizerGranules() {
+    const granule = fertilizerGranules.find(
+        item => !item.visible
+    );
+
+    if (!granule) return;
+
+    const startPosition = fertilizerJar.localToWorld(
+        new THREE.Vector3(0, 0.16, 0)
+    );
+
+    granule.position.copy(startPosition);
+
+    granule.userData.velocity.set(
+        (Math.random() - 0.5) * 0.5,
+        -0.4 - Math.random() * 0.3,
+        (Math.random() - 0.5) * 0.3
+    );
+
+    granule.userData.life = 3;
+    granule.userData.dissolving = false;
+
+    granule.scale.setScalar(1);
+    granule.material.opacity = 1;
+    granule.visible = true;
+}
+
+// =========================
+// UPDATE FERTILIZER ANIMATION
+// =========================
+
+function updateFertilizerAnimation(delta) {
+    // Pour fertilizer from the jar
+    if (fertilizerPourTimer > 0) {
+    fertilizerPourTimer -= delta;
+
+    // Tilt the jar
+    fertilizerJar.rotation.z = THREE.MathUtils.damp(
+        fertilizerJar.rotation.z,
+        0.55,
+        5,
+        delta
+    );
+
+    // Spawn granules
+    fertilizerSpawnTimer -= delta;
+
+    if (fertilizerSpawnTimer <= 0) {
+        spawnFertilizerGranules();
+        fertilizerSpawnTimer = 0.08;
+    }
+    } else if (fertilizerJar.visible) {
+    // Return the jar to its original position
+    fertilizerJar.rotation.z = THREE.MathUtils.damp(
+        fertilizerJar.rotation.z,
+        0,
+        5,
+        delta
+    );
+
+    if (Math.abs(fertilizerJar.rotation.z) < 0.02) {
+        fertilizerJar.rotation.z = 0;
+        fertilizerJar.visible = false;
+    }
+    }
+    fertilizerGranules.forEach(granule => {
+        if (!granule.visible) return;
+
+        // Granule is dissolving
+        if (granule.userData.dissolving) {
+            granule.userData.life -= delta;
+
+            const progress = Math.max(
+                0,
+                granule.userData.life / 0.8
+            );
+
+            granule.material.opacity = progress;
+            granule.scale.setScalar(progress);
+
+            if (granule.userData.life <= 0) {
+                granule.visible = false;
+            }
+
+            return;
+        }
+
+        // Falling
+        granule.userData.velocity.y -= 1.8 * delta;
+
+        granule.position.addScaledVector(
+            granule.userData.velocity,
+            delta
+        );
+
+        const soilY = getSoilSurfaceY(
+            granule.position.x,
+            granule.position.z
+        );
+
+        // Contact with soil
+        if (soilY !== null && granule.position.y <= soilY + 0.02) {
+            granule.position.y = soilY + 0.02;
+            granule.userData.dissolving = true;
+            granule.userData.life = 0.8;
+            granule.userData.velocity.set(0, 0, 0);
+        }
+
+        // Remove granules that fall below the soil
+        if (granule.position.y < -3) {
+            granule.visible = false;
+        }
+    });
+}
 
 function animate() {
     requestAnimationFrame(animate);
 
     const delta = Math.min(clock.getDelta(), 0.05);
     updateWaterAnimation(delta);
+
+    // =========================
+// BEE FLIGHT
+// =========================
+
+if (beeFlying) {
+    beeFlightProgress = Math.min(
+        beeFlightProgress + delta * 0.25,
+        1
+    );
+
+    const start = bee.userData.startPosition;
+    const target = new THREE.Vector3();
+
+    bud.getWorldPosition(target);
+
+    const t = beeFlightProgress * beeFlightProgress *
+              (3 - 2 * beeFlightProgress);
+
+    bee.position.lerpVectors(start, target, t);
+    bee.position.y += Math.sin(t * Math.PI) * 0.45;
+
+    if (beeFlightProgress >= 1) {
+        beeFlying = false;
+        pollinationComplete = true;
+        bee.visible = false;
+
+        document.getElementById('pollinationTitle').textContent =
+            'Pollination complete';
+
+        document.getElementById('pollinationMessage').textContent =
+            'The flower has been pollinated. Seeds can now develop.';
+    }
+}
+
+// PEST MOVEMENT
+// Wait until the plant has grown several leaves
+if (
+    continuedGrowth >= 0.65 &&
+    !pestActive &&
+    !pestDefeated
+) {
+    pestActive = true;
+    pest.visible = true;
+    pestProgress = 0;
+
+    // Show danger warning when the pest appears
+    document.getElementById('dangerWarning').style.display = 'block';
+}
+
+// Caterpillar crawls towards the plant
+if (pestActive && !pestDefeated) {
+    pestProgress = Math.min(
+        pestProgress + delta * 0.035,
+        1
+    );
+
+    if (pestProgress < 0.55) {
+        // Crawl horizontally from the left
+        const t = pestProgress / 0.55;
+
+        pest.position.set(
+            -3.5 + t * 2.7,
+            -1.45,
+            0.2
+        );
+
+        pest.rotation.z = 0;
+    } else {
+        // Climb vertically along the stem
+        const t = (pestProgress - 0.55) / 0.45;
+
+        pest.position.set(
+            -0.8 + t * 0.25,
+            -1.45 + t * 1.35,
+            0.2
+        );
+
+        pest.rotation.z =
+            Math.PI / 2 + Math.sin(clock.elapsedTime * 4) * 0.06;
+    }
+
+    // Start eating the leaves
+    if (pestProgress >= 1 && !pestAttacking) {
+        pestAttacking = true;
+
+        document.getElementById('pestInfo').style.display = 'block';
+    }
+}
+
+// =========================
+// SPRAY ANIMATION
+// =========================
+
+if (sprayActive) {
+    sprayProgress += delta;
+
+    // Spray particles in several short bursts
+    if (sprayProgress < 0.35) {
+        sprayParticles.forEach((particle, index) => {
+            if (particle.visible) return;
+
+            particle.position.set(
+                pest.position.x + 1.1,
+                pest.position.y + 0.08 + (Math.random() - 0.5) * 0.2,
+                pest.position.z + 0.15
+            );
+
+            particle.userData.velocity.set(
+                -2.5 - Math.random() * 1.5,
+                (Math.random() - 0.5) * 0.35,
+                (Math.random() - 0.5) * 0.15
+            );
+
+            particle.userData.life = 0.35 + Math.random() * 0.2;
+            particle.material.opacity = 0.8;
+            particle.visible = true;
+        });
+    }
+
+    // Caterpillar falls down
+    pest.position.y -= delta * 2.5;
+    pest.rotation.z += delta * 3;
+
+    if (sprayProgress > 0.9) {
+        pest.visible = false;
+        sprayActive = false;
+    }
+}
+
+// Update particles even after the spray animation ends
+sprayParticles.forEach((particle) => {
+    if (!particle.visible) return;
+
+    particle.position.addScaledVector(
+        particle.userData.velocity,
+        delta
+    );
+
+    particle.userData.life -= delta;
+
+    particle.material.opacity = Math.max(
+        0,
+        particle.userData.life * 1.5
+    );
+
+    if (particle.userData.life <= 0) {
+        particle.visible = false;
+    }
+});
 
     // Smooth sunlight intensity based on the Light slider.
 const targetLightStrength = THREE.MathUtils.clamp(
@@ -1481,7 +2355,7 @@ lightVisualStrength = THREE.MathUtils.damp(
     0.04 + lightVisualStrength * 0.30;
 
     sunlightMaterial.opacity =
-    lightVisualStrength * 0.18;
+    lightVisualStrength * 0.45;
 
    
     // Sun rays
@@ -1507,6 +2381,17 @@ lightVisualStrength = THREE.MathUtils.damp(
 
         document.getElementById('water-value').textContent =
             Math.round(water) + '%';
+    }
+
+    // The plant slowly consumes fertilizer.
+    if (seedIsPlanted && fertilizer > 0) {
+    fertilizer = Math.max(0, fertilizer - delta * 0.25);
+
+    document.getElementById('fertilizer-value').textContent =
+        Math.round(fertilizer) + '%';
+
+    document.getElementById('fertilizer-bar').style.width =
+        fertilizer + '%';
     }
 
     // Germination and continued growth.
@@ -1630,15 +2515,33 @@ sproutLeafRight3.scale.set(
             1
         );
 
+        
+        // Show bee only once when the flower is fully open
+        if (
+            flowerOpen >= 0.95 &&
+            !pollinationComplete &&
+            !beeAvailable &&
+            !beeFlying
+        ) {
+            beeAvailable = true;
+            document.getElementById('pollinationInfo').style.display = 'block';
+        }
+
+
         const witherProgress = THREE.MathUtils.clamp(
             (continuedGrowth - 3.5) / 0.5,
             0,
             1
         );
 
-        if (witherProgress >= 1 && !seedsCollected) {
-            collectSeedsButton.style.display = 'block';
-        }
+        if (
+    witherProgress >= 1 &&
+    pollinationComplete &&
+    seedDevelopmentTime >= 1.2 &&
+    !seedsCollected
+    ) {
+    collectSeedsButton.style.display = 'block';
+    }
 
         petals.forEach((petal, index) => {
             const angle = (index / petals.length) * Math.PI * 2;
@@ -1671,25 +2574,69 @@ sproutLeafRight3.scale.set(
 
         flowerCenter.scale.setScalar(Math.max(0.001, centerScale));
 
-        // Seeds develop after the flower opens.
-        const seedGrowth = THREE.MathUtils.clamp(
-            (flowerOpen - 0.8) / 0.2,
-            0,
-            1
-        );
+        // Seeds develop only after pollination.
+    if (pollinationComplete) {
+    seedDevelopmentTime = Math.min(
+        1.2,
+        seedDevelopmentTime +
+        delta * 0.03 * (water / 100) * (light / 100)
+    );
+    }
 
-        seeds.forEach((flowerSeed, index) => {
-            const scale = Math.max(0.001, seedGrowth);
-            const angle = (index / seeds.length) * Math.PI * 2;
+    const seedGrowth = THREE.MathUtils.clamp(
+    seedDevelopmentTime / 1.2,
+    0,
+    1
+    );
 
-            flowerSeed.position.set(
-                Math.cos(angle) * 0.045,
-                Math.sin(angle) * 0.045,
-                0.16
-            );
+         // Individual seed maturity
+    const seedsInfo = document.getElementById('seeds-info');
+    const seedsCount = document.getElementById('seeds-count');
 
-            flowerSeed.scale.setScalar(0.35 * scale);
-        });
+    let maturedSeeds = 0;
+
+    seedMaturities.forEach((maturity, index) => {
+    const start = index * 0.15;
+
+    const individualGrowth = THREE.MathUtils.clamp(
+        (seedGrowth - start) / 0.4,
+        0,
+        1
+    );
+
+    seedMaturities[index] = individualGrowth;
+
+    const percent = Math.round(individualGrowth * 100);
+
+    if (percent >= 100) {
+        maturedSeeds++;
+    }
+
+    seedIndicatorRows[index].label.textContent =
+        `Seed ${index + 1}: ${percent}%`;
+
+    seedIndicatorRows[index].bar.style.width =
+        percent + '%';
+});
+
+    seedsInfo.style.display =
+    seedGrowth > 0 ? 'block' : 'none';
+
+    seedsCount.textContent =
+    `${maturedSeeds} / 5 seeds matured`;
+
+    seeds.forEach((flowerSeed, index) => {
+    const scale = Math.max(0.001, seedMaturities[index]);
+    const angle = (index / seeds.length) * Math.PI * 2;
+
+    flowerSeed.position.set(
+        Math.cos(angle) * 0.045,
+        Math.sin(angle) * 0.045,
+        0.16
+    );
+
+    flowerSeed.scale.setScalar(0.35 * scale);
+    });
 
         flowerCenter.position.set(0, 0, 0.08);
 
@@ -1750,8 +2697,9 @@ sproutLeafRight3.scale.set(
 
         // All six young leaves droop and recover smoothly.
         const sproutDroop = Math.max(
-            plantStress * 0.65,
-            currentSunburn * 0.65
+        plantStress * 0.65,
+        currentSunburn * 0.65,
+        fertilizerStress * 0.65
         );
 
         const leafDryness = Math.max(
@@ -1827,6 +2775,7 @@ for (const leaf of growingSproutLeaves) {
         );
     }
 }
+    updateFertilizerAnimation(delta);
     updateCondition(delta);
     renderer.render(scene, camera);
 }
@@ -1840,15 +2789,44 @@ plantSeedButton.addEventListener('click', () => {
     seedIsPlanted = true;
     seedsCollected = false;
 
-   plantGroup.visible = false;
+    // Reset pollination for the new growth cycle
+    pollinationComplete = false;
+    beeAvailable = false;
+    beeFlying = false;
+    beeFlightProgress = 0;
+    seedDevelopmentTime = 0;
+
+    bee.visible = false;
+
+    document.getElementById('pollinationInfo').style.display = 'none';
+
+    document.getElementById('pollinationTitle').textContent =
+    'Flower needs pollination';
+
+    document.getElementById('pollinationMessage').textContent =
+    'Click on the bee to begin pollination.';
+
+    // Reset the complete growth cycle
+    germinationProgress = 0;
+    germinationStarted = false;
+    continuedGrowth = 0;
+    stemGrowth = 0;
+
+    plantGroup.visible = false;
+    plantGroup.scale.set(0.01, 0.01, 0.01);
+
+    sproutGroup.visible = false;
+    sproutGroup.scale.set(0.01, 0.01, 0.01);
+
+    collectSeedsButton.style.display = 'none';
+
+    plantSeedButton.textContent = 'Seed planted';
+    plantSeedButton.disabled = true;
 
     if (water >= 20) {
         germinationStarted = true;
         sproutGroup.visible = true;
     }
-
-    plantSeedButton.textContent = 'Seed planted';
-    plantSeedButton.disabled = true;
 });
 
 collectSeedsButton.addEventListener('click', () => {
@@ -1883,6 +2861,14 @@ collectSeedsButton.addEventListener('click', () => {
         leaf.visible = false;
         leaf.scale.set(0, 0, 0.2);
     });
+
+    extraSproutLeaves.forEach(leaf => {
+    leaf.visible = false;
+    leaf.scale.set(0, 0, 0.2);
+    });
+
+    growingSproutLeaves.length = 0;
+    selectedLeaf = null;
 
     plantSeedButton.disabled = false;
     plantSeedButton.textContent = 'Plant seed';
